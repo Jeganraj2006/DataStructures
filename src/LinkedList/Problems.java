@@ -1,20 +1,33 @@
 package LinkedList;
 import java.util.*;
 public class Problems {
-	public static void main(String[]args) {
-		int arr[]= {14,5,7,23,6};
-		List<Integer> li=new LinkedList<>();
-		int sum=0;
-		for (int data:arr) {
-			sum=0;
-			for(int i=2;i<data/2;i++) {
-				if(data%i==0) {
-					sum+=data;
-					break;
-				}
-			}if(sum==0) li.add(data);
-		}int fact=0,tsum=0;
+	static List<List<Integer>> aI=new ArrayList<>();
+	public Problems(int verticles) {
+		for (int i=0;i<verticles;i++) {
+			aI.add(new ArrayList<Integer>());
+			
+		}
 	}
+	public static void insert(int src,int des) {
+		aI.get(src).add(des);
+		aI.get(des).add(src);
+		}
+ public static void display() {
+ int k=0;
+ for (List<Integer>i:aI) {
+	 System.out.println(k++ +"--->"+i);
+ } }
+ public static void main(String[]args) {
+	 Problems  as=new  Problems(5);
+	 insert(0,1);
+	 insert(0,2);
+	 insert(2,1);
+	 insert(2,3);
+	 insert(3,3);
+	 insert(4,1);
+	
+	 display();
+ }
 }
 
 
@@ -27,6 +40,77 @@ public class Problems {
 
 
 
+
+
+
+//package LinkedList;
+//import java.util.*;
+//public class Problems {
+//	public static void main(String[]args) {
+//		int arr[][]= {{2,7,6},{9,5,1},{4,3,8}};
+//		int row=0,col=0,dig=0;
+//		boolean con=false;
+//		for(int i=0;i<arr.length;i++) {
+//			dig+=arr[i][i];
+//		}
+//		for(int i=0;i<arr.length;i++) {
+//			row=col=0;
+//			for(int j=0;j<arr.length;j++) {
+//				row+=arr[i][j];
+//				col+=arr[i][j];
+//			}
+//			if(row==col && col==dig) {
+//				con=true;
+//			}
+//			else {
+//				System.out.println(false);
+//				break;
+//			}
+//		}
+//		if(con) System.out.println(true);
+//		System.out.println(row+" "+col+" "+dig);
+//		
+//	}
+//}
+
+
+
+//		int arr[][]= {{1,2,3},{1,2,3},{1,2,3}};
+//		for(int i=0;i<arr.length;i++) {
+//			for(int j=i+1;j<arr.length;j++) {
+//					int temp=arr[i][j];
+//					arr[i][j]=arr[j][i];
+//					arr[j][i]=temp;
+////				System.out.print(arr[i][j]+" ");
+//			}//System.out.println();
+//			
+//		}
+//		for(int i=0;i<arr.length;i++) {
+//			for(int j=0;j<arr.length;j++) {
+//				System.out.print(arr[i][j]+" ");
+//			}System.out.println();
+//			
+//		}
+
+
+
+
+
+
+
+
+//		int arr[]= {14,5,7,23,6};
+//		List<Integer> li=new LinkedList<>();
+//		int sum=0;
+//		for (int data:arr) {
+//			sum=0;
+//			for(int i=2;i<data/2;i++) {
+//				if(data%i==0) {
+//					sum+=data;
+//					break;
+//				}
+//			}if(sum==0) li.add(data);
+//		}int fact=0,tsum=0;
 
 
 
